@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - ProduControl</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <aside class="menu-lateral">
+            <div class="logo">ProduControl</div>
+            <div class="eslogan">PLANIFICA - AGILIZA - PRODUCE</div>
+
+            <p class="titulo-menu">Espacio de trabajo</p>
+
+            <nav>
+                <a href="index.html">Panel principal</a>
+                <a href="productos.html" class="activo">Productos</a>
+                <a href="ordenes.html">Órdenes de producción</a>
+                <a href="planificacion.html">Planificación</a>
+                <a href="estado-produccion.html">Estado de producción</a>
+                <a href="usuarios.html">Usuarios</a>
+            </nav>
+        </aside>
+
+        <main class="area-principal">
+
+            <header class="barra-superior">
+                <p>Mi empresa / Productos</p>
+
+                <div class="datos-usuario">
+                    <strong>María Rodríguez</strong>
+                    <span>Administradora</span>
+                </div>
+            </header>
+
+            <section class="contenido">
+
+                <span class="etiqueta">Gestión de productos</span>
+                <h1>Productos</h1>
+
+                <p class="descripcion">
+                    Consulta y registra los productos que se fabrican en la empresa.
+                </p>
+
+                <div class="formulario">
+
+                    <h2>Registrar nuevo producto</h2>
+
+                    <form action="#" method="post">
+
+                        <div class="campos">
+
+                            <div class="campo">
+                                <label for="codigo">Código del producto</label>
+                                <input
+                                    type="text"
+                                    id="codigo"
+                                    name="codigo"
+                                    placeholder="Ejemplo: PROD-001"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo">
+                                <label for="nombre">Nombre del producto</label>
+                                <input
+                                    type="text"
+                                    id="nombre"
+                                    name="nombre"
+                                    placeholder="Nombre del producto"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo">
+                                <label for="categoria">Categoría</label>
+                                <select id="categoria" name="categoria" required>
+                                    <option value="">Seleccione una categoría</option>
+                                    <option value="mobiliario">Mobiliario</option>
+                                    <option value="metalmecanica">Metalmecánica</option>
+                                    <option value="otros">Otros</option>
+                                </select>
+                            </div>
+
+                            <div class="campo">
+                                <label for="unidad">Unidad de medida</label>
+                                <input
+                                    type="text"
+                                    id="unidad"
+                                    name="unidad"
+                                    placeholder="Ejemplo: Unidad"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo">
+                                <label for="descripcion_producto">Descripción</label>
+                                <textarea
+                                    id="descripcion_producto"
+                                    name="descripcion_producto"
+                                    placeholder="Escriba una descripción del producto"
+                                ></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="acciones">
+                            <button type="submit" class="boton">
+                                Guardar producto
+                            </button>
+
+                            <button type="reset" class="boton boton-secundario">
+                                Limpiar
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="seccion">
+
+                    <div class="encabezado-seccion">
+                        <h2>Productos registrados</h2>
+                    </div>
+
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Unidad</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>PROD-001</td>
+                                    <td>Estantería metálica</td>
+                                    <td>Mobiliario</td>
+                                    <td>Unidad</td>
+                                    <td><span class="estado">Activo</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>PROD-002</td>
+                                    <td>Mesa industrial</td>
+                                    <td>Metalmecánica</td>
+                                    <td>Unidad</td>
+                                    <td><span class="estado">Activo</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>PROD-003</td>
+                                    <td>Silla metálica</td>
+                                    <td>Mobiliario</td>
+                                    <td>Unidad</td>
+                                    <td><span class="estado">Activo</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
