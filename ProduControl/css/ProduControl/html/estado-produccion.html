@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de producción - ProduControl</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <aside class="menu-lateral">
+            <div class="logo">ProduControl</div>
+            <div class="eslogan">PLANIFICA - AGILIZA - PRODUCE</div>
+
+            <p class="titulo-menu">Espacio de trabajo</p>
+
+            <nav>
+                <a href="index.html">Panel principal</a>
+                <a href="productos.html">Productos</a>
+                <a href="ordenes.html">Órdenes de producción</a>
+                <a href="planificacion.html">Planificación</a>
+                <a href="estado-produccion.html" class="activo">Estado de producción</a>
+                <a href="usuarios.html">Usuarios</a>
+            </nav>
+        </aside>
+
+        <main class="area-principal">
+
+            <header class="barra-superior">
+                <p>Mi empresa / Estado de producción</p>
+
+                <div class="datos-usuario">
+                    <strong>María Rodríguez</strong>
+                    <span>Administradora</span>
+                </div>
+            </header>
+
+            <section class="contenido">
+
+                <span class="etiqueta">Seguimiento de producción</span>
+                <h1>Estado de producción</h1>
+
+                <p class="descripcion">
+                    Consulta el avance de las órdenes y revisa el estado de las actividades.
+                </p>
+
+                <div class="resumen">
+
+                    <article class="tarjeta">
+                        <p>Órdenes en proceso</p>
+                        <h2>24</h2>
+                        <small>En producción</small>
+                    </article>
+
+                    <article class="tarjeta">
+                        <p>Órdenes pendientes</p>
+                        <h2>08</h2>
+                        <small>Por iniciar</small>
+                    </article>
+
+                    <article class="tarjeta">
+                        <p>Órdenes finalizadas</p>
+                        <h2>86</h2>
+                        <small>Completadas</small>
+                    </article>
+
+                    <article class="tarjeta">
+                        <p>Actividades atrasadas</p>
+                        <h2>03</h2>
+                        <small>Requieren atención</small>
+                    </article>
+
+                </div>
+
+                <div class="seccion">
+
+                    <h2>Avance de las órdenes</h2>
+
+                    <div class="formulario">
+
+                        <div class="tarjeta-progreso">
+                            <p>
+                                <strong>OP-001 - Estantería metálica</strong>
+                                <span>70%</span>
+                            </p>
+                            <div class="progreso">
+                                <span style="width: 70%;"></span>
+                            </div>
+                        </div>
+
+                        <div class="tarjeta-progreso">
+                            <p>
+                                <strong>OP-002 - Mesa industrial</strong>
+                                <span>35%</span>
+                            </p>
+                            <div class="progreso">
+                                <span style="width: 35%;"></span>
+                            </div>
+                        </div>
+
+                        <div class="tarjeta-progreso">
+                            <p>
+                                <strong>OP-003 - Silla metálica</strong>
+                                <span>15%</span>
+                            </p>
+                            <div class="progreso">
+                                <span style="width: 15%;"></span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="seccion">
+
+                    <div class="encabezado-seccion">
+                        <h2>Detalle de actividades</h2>
+                    </div>
+
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Orden</th>
+                                    <th>Actividad</th>
+                                    <th>Responsable</th>
+                                    <th>Estado</th>
+                                    <th>Avance</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>OP-001</td>
+                                    <td>Corte de material</td>
+                                    <td>Operario 1</td>
+                                    <td><span class="estado">Completada</span></td>
+                                    <td>100%</td>
+                                </tr>
+
+                                <tr>
+                                    <td>OP-001</td>
+                                    <td>Ensamblaje</td>
+                                    <td>Operario 2</td>
+                                    <td><span class="estado estado-proceso">En proceso</span></td>
+                                    <td>60%</td>
+                                </tr>
+
+                                <tr>
+                                    <td>OP-002</td>
+                                    <td>Acabado</td>
+                                    <td>Operario 3</td>
+                                    <td><span class="estado estado-pendiente">Pendiente</span></td>
+                                    <td>0%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
