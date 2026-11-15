@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Órdenes de producción - ProduControl</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <aside class="menu-lateral">
+            <div class="logo">ProduControl</div>
+            <div class="eslogan">PLANIFICA - AGILIZA - PRODUCE</div>
+
+            <p class="titulo-menu">Espacio de trabajo</p>
+
+            <nav>
+                <a href="index.html">Panel principal</a>
+                <a href="productos.html">Productos</a>
+                <a href="ordenes.html" class="activo">Órdenes de producción</a>
+                <a href="planificacion.html">Planificación</a>
+                <a href="estado-produccion.html">Estado de producción</a>
+                <a href="usuarios.html">Usuarios</a>
+            </nav>
+        </aside>
+
+        <main class="area-principal">
+
+            <header class="barra-superior">
+                <p>Mi empresa / Órdenes de producción</p>
+
+                <div class="datos-usuario">
+                    <strong>María Rodríguez</strong>
+                    <span>Administradora</span>
+                </div>
+            </header>
+
+            <section class="contenido">
+
+                <span class="etiqueta">Gestión de producción</span>
+                <h1>Órdenes de producción</h1>
+
+                <p class="descripcion">
+                    Registra las órdenes y consulta los productos que se deben fabricar.
+                </p>
+
+                <div class="formulario">
+
+                    <h2>Crear orden de producción</h2>
+
+                    <form action="#" method="post">
+
+                        <div class="campos">
+
+                            <div class="campo">
+                                <label for="codigo_orden">Código de la orden</label>
+                                <input
+                                    type="text"
+                                    id="codigo_orden"
+                                    name="codigo_orden"
+                                    placeholder="Ejemplo: OP-004"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo">
+                                <label for="producto">Producto</label>
+                                <select id="producto" name="producto" required>
+                                    <option value="">Seleccione un producto</option>
+                                    <option value="estanteria">Estantería metálica</option>
+                                    <option value="mesa">Mesa industrial</option>
+                                    <option value="silla">Silla metálica</option>
+                                </select>
+                            </div>
+
+                            <div class="campo">
+                                <label for="cantidad">Cantidad solicitada</label>
+                                <input
+                                    type="number"
+                                    id="cantidad"
+                                    name="cantidad"
+                                    min="1"
+                                    placeholder="Ingrese la cantidad"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo">
+                                <label for="fecha_inicio">Fecha de inicio</label>
+                                <input
+                                    type="date"
+                                    id="fecha_inicio"
+                                    name="fecha_inicio"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo">
+                                <label for="fecha_final">Fecha de finalización</label>
+                                <input
+                                    type="date"
+                                    id="fecha_final"
+                                    name="fecha_final"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo">
+                                <label for="prioridad">Prioridad</label>
+                                <select id="prioridad" name="prioridad" required>
+                                    <option value="">Seleccione una prioridad</option>
+                                    <option value="alta">Alta</option>
+                                    <option value="media">Media</option>
+                                    <option value="baja">Baja</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="acciones">
+                            <button type="submit" class="boton">
+                                Guardar orden
+                            </button>
+
+                            <button type="reset" class="boton boton-secundario">
+                                Limpiar
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="seccion">
+
+                    <div class="encabezado-seccion">
+                        <h2>Órdenes registradas</h2>
+                    </div>
+
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Producto</th>
+                                    <th>Cantidad</th>
+                                    <th>Fecha de inicio</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>OP-001</td>
+                                    <td>Estantería metálica</td>
+                                    <td>30</td>
+                                    <td>10/11/2026</td>
+                                    <td><span class="estado estado-proceso">En proceso</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>OP-002</td>
+                                    <td>Mesa industrial</td>
+                                    <td>15</td>
+                                    <td>11/11/2026</td>
+                                    <td><span class="estado estado-pendiente">Pendiente</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
