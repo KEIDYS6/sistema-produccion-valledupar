@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios - ProduControl</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <aside class="menu-lateral">
+            <div class="logo">ProduControl</div>
+            <div class="eslogan">PLANIFICA - AGILIZA - PRODUCE</div>
+
+            <p class="titulo-menu">Espacio de trabajo</p>
+
+            <nav>
+                <a href="index.html">Panel principal</a>
+                <a href="productos.html">Productos</a>
+                <a href="ordenes.html">Órdenes de producción</a>
+                <a href="planificacion.html">Planificación</a>
+                <a href="estado-produccion.html">Estado de producción</a>
+                <a href="usuarios.html" class="activo">Usuarios</a>
+            </nav>
+        </aside>
+
+        <main class="area-principal">
+
+            <header class="barra-superior">
+                <p>Mi empresa / Usuarios</p>
+
+                <div class="datos-usuario">
+                    <strong>María Rodríguez</strong>
+                    <span>Administradora</span>
+                </div>
+            </header>
+
+            <section class="contenido">
+
+                <span class="etiqueta">Administración del sistema</span>
+                <h1>Usuarios</h1>
+
+                <p class="descripcion">
+                    Consulta y registra las personas que tendrán acceso al sistema.
+                </p>
+
+                <div class="formulario">
+
+                    <h2>Registrar usuario</h2>
+
+                    <form action="#" method="post">
+
+                        <div class="campos">
+
+                            <div class="campo">
+                                <label for="nombre">Nombre completo</label>
+                                <input
+                                    type="text"
+                                    id="nombre"
+                                    name="nombre"
+                                    placeholder="Nombre y apellidos"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo">
+                                <label for="correo">Correo electrónico</label>
+                                <input
+                                    type="email"
+                                    id="correo"
+                                    name="correo"
+                                    placeholder="nombre@empresa.com"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo">
+                                <label for="rol">Rol del usuario</label>
+                                <select id="rol" name="rol" required>
+                                    <option value="">Seleccione un rol</option>
+                                    <option value="administrador">Administrador</option>
+                                    <option value="responsable">Responsable de producción</option>
+                                </select>
+                            </div>
+
+                            <div class="campo">
+                                <label for="estado">Estado del usuario</label>
+                                <select id="estado" name="estado" required>
+                                    <option value="activo">Activo</option>
+                                    <option value="inactivo">Inactivo</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="acciones">
+                            <button type="submit" class="boton">
+                                Guardar usuario
+                            </button>
+
+                            <button type="reset" class="boton boton-secundario">
+                                Limpiar
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="seccion">
+
+                    <div class="encabezado-seccion">
+                        <h2>Usuarios registrados</h2>
+                    </div>
+
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Correo electrónico</th>
+                                    <th>Rol</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>María Rodríguez</td>
+                                    <td>maria@empresa.com</td>
+                                    <td>Administrador</td>
+                                    <td><span class="estado">Activo</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Carlos Pérez</td>
+                                    <td>carlos@empresa.com</td>
+                                    <td>Responsable de producción</td>
+                                    <td><span class="estado">Activo</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
