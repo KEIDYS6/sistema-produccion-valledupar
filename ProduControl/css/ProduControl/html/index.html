@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel principal - ProduControl</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <aside class="menu-lateral">
+            <div class="logo">ProduControl</div>
+            <div class="eslogan">PLANIFICA - AGILIZA - PRODUCE</div>
+
+            <p class="titulo-menu">Espacio de trabajo</p>
+
+            <nav>
+                <a href="index.html" class="activo">Panel principal</a>
+                <a href="productos.html">Productos</a>
+                <a href="ordenes.html">Órdenes de producción</a>
+                <a href="planificacion.html">Planificación</a>
+                <a href="estado-produccion.html">Estado de producción</a>
+                <a href="usuarios.html">Usuarios</a>
+            </nav>
+        </aside>
+
+        <main class="area-principal">
+
+            <header class="barra-superior">
+                <p>Mi empresa / Panel principal</p>
+
+                <div class="datos-usuario">
+                    <strong>María Rodríguez</strong>
+                    <span>Administradora</span>
+                </div>
+            </header>
+
+            <section class="contenido">
+
+                <span class="etiqueta">Resumen general</span>
+                <h1>Tu producción, bajo control.</h1>
+
+                <p class="descripcion">
+                    Esto es lo que está pasando hoy en tu planta.
+                </p>
+
+                <div class="resumen">
+
+                    <article class="tarjeta">
+                        <p>Órdenes activas</p>
+                        <h2>20</h2>
+                        <small>12 pendientes de iniciar</small>
+                    </article>
+
+                    <article class="tarjeta">
+                        <p>En proceso</p>
+                        <h2>08</h2>
+                        <small>En líneas de producción</small>
+                    </article>
+
+                    <article class="tarjeta">
+                        <p>Completadas</p>
+                        <h2>20</h2>
+                        <small>Órdenes finalizadas</small>
+                    </article>
+
+                    <article class="tarjeta">
+                        <p>Avance de producción</p>
+                        <h2>72%</h2>
+                        <small>14.400 de 20.000 unidades</small>
+                    </article>
+
+                </div>
+
+                <div class="seccion">
+                    <div class="encabezado-seccion">
+                        <h2>Órdenes recientes</h2>
+                        <a href="ordenes.html" class="boton">
+                            Ver órdenes
+                        </a>
+                    </div>
+
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Producto</th>
+                                    <th>Fecha de inicio</th>
+                                    <th>Cantidad</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>OP-001</td>
+                                    <td>Estantería metálica</td>
+                                    <td>10/11/2026</td>
+                                    <td>30</td>
+                                    <td><span class="estado estado-proceso">En proceso</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>OP-002</td>
+                                    <td>Mesa industrial</td>
+                                    <td>11/11/2026</td>
+                                    <td>15</td>
+                                    <td><span class="estado estado-pendiente">Pendiente</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>OP-003</td>
+                                    <td>Silla metálica</td>
+                                    <td>12/11/2026</td>
+                                    <td>20</td>
+                                    <td><span class="estado">Completada</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
