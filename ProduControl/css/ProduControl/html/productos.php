@@ -12,6 +12,21 @@ if (empty($_SESSION['csrf_token'])) {
 $nombreUsuario = $_SESSION['nombre_completo'] ?? 'Usuario';
 $rolUsuario = $_SESSION['rol'] ?? 'Sin rol';
 
+// Consultar el siguiente código de producto
+$sqlSiguienteCodigo = "
+    SELECT MAX(CAST(SUBSTRING(codigo_producto, 6) AS UNSIGNED))
+    FROM productos
+    WHERE codigo_producto REGEXP '^PROD-[0-9]+$'
+";
+
+$ultimoCodigo = (int)$conexion->query($sqlSiguienteCodigo)->fetchColumn();
+
+$siguienteCodigo = 'PROD-' . str_pad(
+    $ultimoCodigo + 1,
+    3,
+    '0',
+    STR_PAD_LEFT
+);
 
 $mensaje = '';
 $tipoMensaje = '';
@@ -197,30 +212,29 @@ $productos = $consulta->fetchAll();
 >
     <div class="campos">
 
-        <div class="campo">
-            <label for="codigo">Código del producto</label>
-            <input
-                type="text"
-                id="codigo"
-                name="codigo_producto"
-                maxlength="30"
-                placeholder="Ejemplo: PROD-001"
-                required
-            >
-        </div>
+    <div class="campo">
+        <label for="codigo">Código del producto</label>
+        <input
+            type="text"
+            id="codigo"
+            value="<?= htmlspecialchars($siguienteCodigo, ENT_QUOTES, 'UTF-8') ?>"
+            readonly
+        >
+    </div>
 
-        <div class="campo">
-            <label for="nombre">Nombre del producto</label>
-            <input
-                type="text"
-                id="nombre"
-                name="nombre"
-                maxlength="120"
-                placeholder="Nombre del producto"
-                required
-            >
-        </div>
-
+    <div class="campo">
+        <label for="nombre">Nombre del producto</label>
+        <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            maxlength="120"
+            placeholder="Nombre del producto"
+            required
+        >
+    </div>
+   
+    
         <div class="campo">
             <label for="unidad">Unidad de medida</label>
             <input
@@ -351,6 +365,27 @@ $productos = $consulta->fetchAll();
                                 Editar
                             </button>
 
+                            <form action="/sistema_produccion/modules/productos/eliminar.php"
+                                  method="POST"
+                                  style="display:inline;"
+                                  onsubmit="return confirmarEliminacion();">
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="id_producto"
+                                    value="<?= (int)$producto['id_producto'] ?>"
+                                >
+
+                                <button type="submit" class="boton boton-secundario">
+                                    Eliminar
+                                </button>
+                            </form>
                         <?php endif; ?>
                     </td>
                 </tr>
@@ -500,6 +535,12 @@ function abrirEdicion(boton) {
 
 function cerrarEdicion() {
     document.getElementById('modalEditar').style.display = 'none';
+}
+    
+    function confirmarEliminacion() {
+    return confirm(
+        '¿Estás seguro de eliminar este producto? Si tiene órdenes asociadas, será desactivado para conservar su historial.'
+    );
 }
 </script>
 
