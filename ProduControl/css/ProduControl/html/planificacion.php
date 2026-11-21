@@ -309,14 +309,26 @@ $actividades = $consultaActividades->fetchAll();
     >
 </div>
 
-                            <div class="campo">
+                           <div class="campo">
     <label for="fecha_inicio_prevista">Fecha de inicio prevista</label>
-    <input type="date" id="fecha_inicio_prevista" name="fecha_inicio_prevista">
+    <input
+        type="date"
+        id="fecha_inicio_prevista"
+        name="fecha_inicio_prevista"
+        min="<?= date('Y-m-d') ?>"
+        required
+    >
 </div>
 
 <div class="campo">
     <label for="fecha_fin_prevista">Fecha de finalización prevista</label>
-    <input type="date" id="fecha_fin_prevista" name="fecha_fin_prevista">
+    <input
+        type="date"
+        id="fecha_fin_prevista"
+        name="fecha_fin_prevista"
+        min="<?= date('Y-m-d') ?>"
+        required
+    >
 </div>
 
 
@@ -674,6 +686,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const sinResultados = lista.querySelector('.sin-resultados');
     const formulario = campo.closest('form');
+    
+    // Validación de fechas de la actividad
+const fechaInicio = document.getElementById('fecha_inicio_prevista');
+const fechaFin = document.getElementById('fecha_fin_prevista');
+
+fechaInicio.addEventListener('change', function () {
+
+    fechaFin.min = fechaInicio.value;
+
+    if (fechaFin.value && fechaFin.value < fechaInicio.value) {
+        fechaFin.value = '';
+    }
+});
 
     function normalizar(texto) {
         return texto.toLowerCase()
@@ -805,6 +830,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 });
+</script>
+
+</body>
+</html>
+
 </script>
 
 </body>
