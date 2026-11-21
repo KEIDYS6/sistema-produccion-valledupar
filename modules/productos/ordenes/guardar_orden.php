@@ -27,16 +27,45 @@ if (
 }
 // Recibir los datos del formulario
 $idProducto = filter_input(INPUT_POST, 'id_producto', FILTER_VALIDATE_INT);
-$cantidad = filter_input(INPUT_POST, 'cantidad', FILTER_VALIDATE_FLOAT);
+
+$cantidad = filter_input(INPUT_POST, 'cantidad', FILTER_VALIDATE_INT);
+
 $fechaInicio = $_POST['fecha_inicio_prevista'] ?? '';
 $fechaFin = $_POST['fecha_fin_prevista'] ?? '';
+
 $observaciones = trim($_POST['observaciones'] ?? '');
 
 $direccion = '/sistema_produccion/ProduControl/css/ProduControl/html/ordenes.php';
 
-// Validar datos obligatorios
-if (!$idProducto || !$cantidad || $cantidad <= 0 || !$fechaInicio || !$fechaFin) {
+// Validar campos obligatorios
+if (
+    !$idProducto ||
+    $cantidad === false ||
+    $cantidad === null ||
+    !$fechaInicio ||
+    !$fechaFin
+) {
     header("Location: $direccion?error=campos");
+    exit;
+}
+
+// Validar que la cantidad sea un entero mayor o igual a 1
+if ($cantidad < 1) {
+    header("Location: $direccion?error=cantidad");
+    exit;
+}
+
+// Validar formato y existencia de las fechas
+$inicioValido = DateTime::createFromFormat('!Y-m-d', $fechaInicio);
+$finValido = DateTime::createFromFormat('!Y-m-d', $fechaFin);
+
+if (
+    !$inicioValido ||
+    !$finValido ||
+    $inicioValido->format('Y-m-d') !== $fechaInicio ||
+    $finValido->format('Y-m-d') !== $fechaFin
+) {
+    header("Location: $direccion?error=fechas");
     exit;
 }
 
@@ -119,6 +148,12 @@ try {
         header("Location: $direccion?error=duplicado");
         exit;
     }
+
+    error_log($e->getMessage());
+    header("Location: $direccion?error=general");
+    exit;
+}
+
 
     error_log($e->getMessage());
     header("Location: $direccion?error=general");
