@@ -28,10 +28,6 @@ if (
 }
 
 // Recibir y validar datos
-$codigo = is_string($_POST['codigo_producto'] ?? null)
-    ? trim($_POST['codigo_producto'])
-    : '';
-
 $nombre = is_string($_POST['nombre'] ?? null)
     ? trim($_POST['nombre'])
     : '';
@@ -44,13 +40,12 @@ $unidad = is_string($_POST['unidad_medida'] ?? null)
     ? trim($_POST['unidad_medida'])
     : '';
 
-if ($codigo === '' || $nombre === '') {
+if ($nombre === '') {
     header('Location: ' . $rutaProductos . '?error=campos');
     exit;
 }
 
 if (
-    mb_strlen($codigo) > 30 ||
     mb_strlen($nombre) > 120 ||
     mb_strlen($unidad) > 30
 ) {
@@ -60,6 +55,27 @@ if (
 
 try {
 
+    require_once __DIR__ . '/../../config/database.php';
+
+    // Obtener el último consecutivo utilizado
+    $sqlCodigo = "
+        SELECT MAX(CAST(SUBSTRING(codigo_producto, 6) AS UNSIGNED))
+        FROM productos
+        WHERE codigo_producto REGEXP '^PROD-[0-9]+$'
+    ";
+
+    $consultaCodigo = $conexion->query($sqlCodigo);
+    $ultimoNumero = (int)$consultaCodigo->fetchColumn();
+
+    // Generar automáticamente el siguiente código
+    $codigo = 'PROD-' . str_pad(
+        $ultimoNumero + 1,
+        3,
+        '0',
+        STR_PAD_LEFT
+    );
+
+    // Registrar producto
     $sql = "INSERT INTO productos
             (codigo_producto, nombre, descripcion, unidad_medida)
             VALUES (:codigo, :nombre, :descripcion, :unidad)";
@@ -86,4 +102,5 @@ try {
     header('Location: ' . $rutaProductos . '?error=general');
     exit;
 }
+
 
