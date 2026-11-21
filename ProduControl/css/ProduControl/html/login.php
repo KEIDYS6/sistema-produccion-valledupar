@@ -161,16 +161,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     >
                 </div>
 
-                <div class="campo">
-                    <label for="contrasena">Contraseña</label>
-                    <input
-                        type="password"
-                        id="contrasena"
-                        name="contrasena"
-                        placeholder="Ingresa tu contraseña"
-                        required
-                    >
-                </div>
+                
+<div class="campo">
+    <label for="contrasena">Contraseña</label>
+
+    <div class="contenedor-contrasena">
+        <input
+            type="password"
+            id="contrasena"
+            name="contrasena"
+            placeholder="Ingresa tu contraseña"
+            required
+        >
+
+        <button
+    type="button"
+    id="mostrarContrasena"
+    aria-label="Mostrar contraseña"
+    title="Mostrar contraseña"
+>
+    <svg id="iconoContrasena" xmlns="http://www.w3.org/2000/svg"
+         width="22" height="22" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round"
+         stroke-linejoin="round">
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+        <circle cx="12" cy="12" r="3"/>
+    </svg>
+</button>
+    </div>
+</div>
+
 
                 <button type="submit" class="boton">
                     Ingresar a mi cuenta
@@ -185,5 +206,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     </main>
 
+<script>
+document.getElementById('mostrarContrasena').addEventListener('click', function () {
+    const campo = document.getElementById('contrasena');
+    const icono = document.getElementById('iconoContrasena');
+
+    if (campo.type === 'password') {
+        campo.type = 'text';
+
+        icono.innerHTML = `
+            <path d="M3 3l18 18"/>
+            <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+            <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.5 15.5 0 0 1-3 3.8"/>
+            <path d="M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a10.8 10.8 0 0 0 4-.8"/>
+        `;
+
+        this.setAttribute('aria-label', 'Ocultar contraseña');
+        this.title = 'Ocultar contraseña';
+
+    } else {
+        campo.type = 'password';
+
+        icono.innerHTML = `
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+            <circle cx="12" cy="12" r="3"/>
+        `;
+
+        this.setAttribute('aria-label', 'Mostrar contraseña');
+        this.title = 'Mostrar contraseña';
+    }
+});
+</script>
+
 </body>
 </html>
+
