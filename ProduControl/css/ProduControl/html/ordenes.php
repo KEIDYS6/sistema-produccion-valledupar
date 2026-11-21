@@ -164,6 +164,10 @@ if (isset($_GET['guardado'])) {
         case 'fechas':
             $mensaje = 'La fecha de finalización no puede ser anterior a la fecha de inicio.';
             break;
+            
+            case 'cantidad':
+    $mensaje = 'La cantidad solicitada debe ser un número entero mayor o igual a 1.';
+    break;
 
         case 'producto':
             $mensaje = 'El producto seleccionado no existe o está inactivo.';
@@ -306,18 +310,21 @@ if (isset($_GET['guardado'])) {
 
 </select>
                             </div>
-
-                            <div class="campo">
-                                <label for="cantidad">Cantidad solicitada</label>
-                                <input
-                                    type="number"
-                                    id="cantidad"
-                                    name="cantidad"
-                                    min="1"
-                                    placeholder="Ingrese la cantidad"
-                                    required
-                                >
-                            </div>
+<div class="campo">
+    <label for="cantidad_solicitada">Cantidad solicitada</label>
+    <input
+        type="number"
+        id="cantidad_solicitada"
+        name="cantidad"
+        min="1"
+        step="1"
+        required
+        oninput="validarCantidad(this)"
+    >
+    <small id="errorCantidad" style="color: #c62828; display: none;">
+        La cantidad debe ser un número entero mayor o igual a 1.
+    </small>
+</div>
 
                             <div class="campo">
                                 <label for="fecha_inicio">Fecha de inicio</label>
@@ -325,6 +332,7 @@ if (isset($_GET['guardado'])) {
                                     type="date"
                                     id="fecha_inicio"
                                     name="fecha_inicio_prevista"
+                                    min="<?= date('Y-m-d') ?>"
                                     required
                                 >
                             </div>
@@ -335,9 +343,44 @@ if (isset($_GET['guardado'])) {
                                     type="date"
                                     id="fecha_final"
                                     name="fecha_fin_prevista"
+                                        min="<?= date('Y-m-d') ?>"  
                                     required
                                 >
                             </div>
+                            
+                            <script>
+                                function validarCantidad(campo) {
+    const error = document.getElementById('errorCantidad');
+    const valor = campo.value;
+
+    if (valor !== '' && (!Number.isInteger(Number(valor)) || Number(valor) < 1)) {
+        error.style.display = 'block';
+        campo.setCustomValidity('Ingresa un número entero mayor o igual a 1.');
+    } else {
+        error.style.display = 'none';
+        campo.setCustomValidity('');
+    }
+}
+                                
+document.addEventListener('DOMContentLoaded', function () {
+    const fechaInicio = document.getElementById('fecha_inicio');
+    const fechaFinal = document.getElementById('fecha_final');
+
+    fechaInicio.addEventListener('change', function () {
+        fechaFinal.min = fechaInicio.value;
+
+        if (fechaFinal.value && fechaFinal.value < fechaInicio.value) {
+            fechaFinal.value = '';
+        }
+    });
+
+    fechaFinal.addEventListener('change', function () {
+        if (fechaInicio.value) {
+            fechaFinal.min = fechaInicio.value;
+        }
+    });
+});
+</script>
 
                         </div>
                             <div class="campo">
@@ -728,3 +771,4 @@ document.addEventListener('keydown', function(evento) {
 
 </body>
 </html>
+
